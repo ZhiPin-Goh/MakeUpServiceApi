@@ -145,7 +145,7 @@ namespace MakeUpServiceApi.Controllers.AdminControllers
                 dto.EstimatedDurationMinutes
             };
 
-            var rawHash = "ServiceCreate:" + JsonSerializer.Serialize(requestDataToHash); // 🌟 只序列化文字
+            var rawHash = "ServiceCreate:" + JsonSerializer.Serialize(requestDataToHash);
             var idempotency = new Idempotency
             {
                 IdempotencyKey = idempotencyKey,
@@ -193,7 +193,7 @@ namespace MakeUpServiceApi.Controllers.AdminControllers
                         message = $"A service with the name '{dto.Name}' already exists."
                     });
                 }
-                string newImageUrl = "https://glam.ph/cdn/shop/articles/shutterstock_1408306232.jpg?v=1730275754"; // default image URL
+                string newImageUrl = $"{Request.Scheme}://{Request.Host}/image/default_service.jpg";
                 if (dto.ImageUrl != null && dto.ImageUrl.Length > 0)
                 {
                     var allowedExtensions = new[] { ".jpg", ".jpeg", ".png", ".gif" };
@@ -220,7 +220,7 @@ namespace MakeUpServiceApi.Controllers.AdminControllers
                 var service = new Service
                 {
                     Name = dto.Name,
-                    Description = dto.Description,
+                    Description = dto.Description ?? $"Shirley Make Up {dto.Name}",
                     Price = dto.Price,
                     ImageUrl = newImageUrl,
                     Status = "Active",
@@ -251,7 +251,6 @@ namespace MakeUpServiceApi.Controllers.AdminControllers
 
                 _logger.LogError(ex, "Error occurred while creating service with idempotency key {IdempotencyKey}", idempotencyKey);
 
-                // 🌟 更新状态为 Failed
                 idempotency.Status = "Failed";
                 idempotency.ResponseBody = JsonSerializer.Serialize(new
                 {

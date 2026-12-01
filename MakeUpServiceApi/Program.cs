@@ -208,6 +208,7 @@ if (app.Environment.IsDevelopment() || app.Environment.IsProduction())
 }
 
 app.UseHttpsRedirection();
+app.UseStaticFiles();
 
 // Internal Server Error (500) will be handled by the global exception handler
 app.UseExceptionHandler();

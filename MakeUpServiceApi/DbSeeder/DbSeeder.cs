@@ -27,7 +27,7 @@ namespace MakeUpServiceApi.DbSeeder
                         {
                             UserName = adminConfig.UserName,
                             PasswordHash = encoder.Encode(adminConfig.PasswordHash),
-                            Email = adminConfig.Email,
+                            Email = "gohxthong710@gmail.com",
                             CreatedAt = DateTime.Now
                         };
                         context.Admins.Add(newAdmin);
